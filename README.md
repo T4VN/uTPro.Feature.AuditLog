@@ -2,12 +2,12 @@
 
 **Documentation:** <https://docs.utpro.dev/uTPro.Feature.AuditLog/>
 
-> **The missing audit log & content log viewer for the Umbraco backoffice.** Browse, search, filter, sort, and export every login, save, publish, move, and delete in your Umbraco site — straight from the Settings section, with no SQL queries. Supports **Umbraco 16, 17 and 18**.
+> **The missing audit log & content log viewer for the Umbraco backoffice.** Browse, search, filter, sort, and export every login, save, publish, move, and delete in your Umbraco site — straight from the Settings section, with no SQL queries. Supports **Umbraco 17 and 18**.
 
 [![NuGet](https://img.shields.io/nuget/v/uTPro.Feature.AuditLog.svg)](https://www.nuget.org/packages/uTPro.Feature.AuditLog)
 [![NuGet Downloads](https://img.shields.io/nuget/dt/uTPro.Feature.AuditLog.svg)](https://www.nuget.org/packages/uTPro.Feature.AuditLog)
 [![Umbraco Marketplace](https://img.shields.io/badge/Umbraco-Marketplace-blue)](https://marketplace.umbraco.com/package/utpro.feature.auditlog)
-[![Umbraco 16+](https://img.shields.io/badge/Umbraco-16%2B-3544B1)](https://umbraco.com)
+[![Umbraco 17 | 18](https://img.shields.io/badge/Umbraco-17%20%7C%2018-3544B1)](https://umbraco.com)
 [![License: Free (proprietary)](https://img.shields.io/badge/License-Free%20(proprietary)-green.svg)](LICENSE.txt)
 
 <img src="https://raw.githubusercontent.com/T4VN/uTPro.Feature.AuditLog/refs/heads/main/Image/Screenshots-v3.0.0/Screenshot-Timeline.png" alt="Umbraco audit log viewer - Timeline of audit and content log activity in the backoffice" width="100%" />
@@ -97,13 +97,12 @@ Then run your site. The package registers itself automatically and the **Audit L
 
 ## Compatibility
 
-| Umbraco | .NET | Database |
-|---------|------|----------|
-| 16.x | 9.0 | SQL Server · SQLite · PostgreSQL |
-| 17.x | 10.0 | SQL Server · SQLite · PostgreSQL |
-| 18.x | 10.0 | SQL Server · SQLite · PostgreSQL |
+| Umbraco | .NET | Package version line | Database |
+|---------|------|----------------------|----------|
+| 17.x | 10.0 | `17.*` | SQL Server · SQLite · PostgreSQL |
+| 18.x | 10.0 | `18.*` | SQL Server · SQLite · PostgreSQL |
 
-The package multi‑targets `net9.0` (Umbraco 16) and `net10.0` (Umbraco 17 & 18); a single install picks the right build for your project automatically.
+The package ships **one version line per Umbraco major**: install `17.*` on Umbraco 17 and `18.*` on Umbraco 18. Each line's `Umbraco.Cms.Api.Management` dependency is boxed to a single major (`[17.0.0, 18.0.0)` / `[18.0.0, 19.0.0)`), so installing on an Umbraco 17 site never pulls your project up to Umbraco 18. NuGet picks the highest version line compatible with your Umbraco automatically.
 
 > **PostgreSQL note:** All queries quote their table/column identifiers through Umbraco's `SqlSyntax` provider, so they run correctly against a case‑sensitive PostgreSQL database — for example when using the community [`Our.Umbraco.PostgreSql`](https://github.com/idseefeld/PostgreSqlForUmbraco) provider. No provider‑specific configuration is required.
 
@@ -171,7 +170,7 @@ Yes — all three are supported, including correct chronological ordering on the
 
 ## Keywords
 
-Umbraco audit log, Umbraco audit log viewer, Umbraco content log, Umbraco log viewer, Umbraco audit trail, `umbracoLog`, `umbracoAudit`, backoffice user activity tracking, content change history, security logging, compliance & GDPR reporting, export audit log to CSV, Umbraco 16 / 17 / 18 package, Umbraco developer tools.
+Umbraco audit log, Umbraco audit log viewer, Umbraco content log, Umbraco log viewer, Umbraco audit trail, `umbracoLog`, `umbracoAudit`, backoffice user activity tracking, content change history, security logging, compliance & GDPR reporting, export audit log to CSV, Umbraco 17 / 18 package, Umbraco developer tools.
 
 ## Author
 
