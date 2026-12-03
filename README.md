@@ -47,7 +47,7 @@ This is a lightweight, **read‑only** package: it creates no new database table
 - 🎚️ **Rich filtering** — by performing user, affected user, event type / log header, and date range.
 - ⚡ **Quick date ranges** — *This month* (default), *Last 30 days*, *Last 7 days*, *Today*, or *Custom*.
 - ↕️ **Sortable columns** — click any header to sort ascending/descending (server‑side, fast on large tables).
-- 🔗 **Quick edit links** — jump from a Document or Media log entry straight to its editor in the backoffice.
+- 🔗 **Quick edit links** - jump from a Document, Media, Dictionary, Document Type, Media Type, Member Type, Data Type, Template, or Member log entry straight to its editor in the backoffice.
 - 🕐 **Local / UTC time toggle** — switch the whole table between your local timezone (shown as e.g. `GMT+7`) and UTC.
 - 📄 **Server‑side pagination** with jump‑to‑page.
 - ⬇️ **Export to CSV** — download the current, filtered result set (up to 50,000 rows).
@@ -138,6 +138,22 @@ The export is capped at 50,000 rows per file to stay responsive. Narrow the resu
 Yes — all three are supported, including correct chronological ordering on the Timeline. For PostgreSQL, use it together with a PostgreSQL provider such as [`Our.Umbraco.PostgreSql`](https://github.com/idseefeld/PostgreSqlForUmbraco).
 
 ## Changelog
+
+### 17.5.3 / 18.5.3
+- Updated package icon (v2 Vietnam S-map design), fixed Umbraco Marketplace metadata, and synced backoffice package manifest version.
+
+### 17.5.2 / 18.5.2
+- Package title cleanup - the NuGet package title no longer carries the "for Umbraco N" suffix, so the marketplace listing shows the plain product name. No functional, API, UI, or database changes.
+
+### 17.5.1 / 18.5.1
+- **Version lines per Umbraco major** (`17.x` for Umbraco 17, `18.x` for Umbraco 18). Each line's `Umbraco.Cms.Api.Management` dependency is boxed to a single major (`[17.0.0, 18.0.0)` and `[18.0.0, 19.0.0)` respectively) to prevent cross-major drift.
+- Umbraco 16 (the old `net9.0` target) is no longer supported.
+- Packaging/compatibility change only - no functional, API, UI, or database changes.
+
+### 4.1.2
+- **Expanded quick edit links.** Links now resolve from the node's real Umbraco object type (`umbracoNode.nodeObjectType`) instead of the often-empty `umbracoLog.entityType`, so Document and Media entries link reliably even when the log row carries no entity type.
+- Added quick edit links for **Document Types**, **Media Types**, **Member Types**, **Data Types**, **Templates**, and **Members** in the **Timeline** and **Content Logs** views, each opening its corresponding backoffice editor.
+- Read-only; no database schema or breaking API changes.
 
 ### 4.1.0 (security hardening)
 - **Access tightened to administrators only** (previously any user with Settings‑section access). The controller now additionally requires membership of the built‑in Administrators group, because audit logs expose every user's activity, emails, and IP addresses.
